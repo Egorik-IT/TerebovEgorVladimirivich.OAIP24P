@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Результат заявки</title>
+</head>
+<body>
+    <main>
+        {% if error %}
+            <h1>Не удалось отправить заявку</h1>
+            <p>{{ error }}</p>
+        {% else %}
+            <h1>Заявка отправлена</h1>
+            <p><strong>Имя:</strong> {{ application.name }}</p>
+            <p><strong>Возраст:</strong> {{ application.age }}</p>
+            <p><strong>Направление:</strong> {{ application.direction }}</p>
+            <p><strong>Цель:</strong> {{ application.goal }}</p>
+        {% endif %}
+        <p><a href="/">Вернуться к форме</a></p>
+        <p><a href="/applications">Посмотреть все заявки</a></p>
+    </main>
+</body>
+</html>
