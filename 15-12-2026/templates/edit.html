@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Редактирование заявки</title>
+</head>
+<body>
+    <main>
+        <h1>Редактирование заявки</h1>
+
+        {% if error %}
+            <p>{{ error }}</p>
+        {% endif %}
+
+        <form method="POST">
+            <label>Имя:</label><br>
+            <input type="text" name="username"
+                   value="{{ application['name'] }}" required>
+            <br><br>
+            <label>Возраст:</label><br>
+            <input type="number" name="age"
+                   value="{{ application['age'] }}" required>
+            <br><br>
+            <label>Направление:</label><br>
+            <select name="direction">
+                <option value="Python" {% if application['direction'] == 'Python' %}selected{% endif %}>Python</option>
+                <option value="Web-разработка" {% if application['direction'] == 'Web-разработка' %}selected{% endif %}>Web-разработка</option>
+                <option value="Тестирование" {% if application['direction'] == 'Тестирование' %}selected{% endif %}>Тестирование</option>
+            </select>
+            <br><br>
+            <label>Цель:</label><br>
+            <textarea name="goal" required>{{ application['goal'] }}</textarea>
+            <br><br>
+            <button type="submit">Сохранить изменения</button>
+        </form>
+        <br>
+        <a href="/applications">Вернуться к списку</a>
+        <br>
+        <a href="/applications">Отмена</a>
+    </main>
+</body>
+</html>
