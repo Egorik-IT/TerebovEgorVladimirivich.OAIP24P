@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Заявка в IT-клуб</title>
+</head>
+<body>
+    <main>
+        <h1>Регистрация в IT-клуб</h1>
+        <form action="/result" method="post">
+            <p><label for="name">Имя</label><br><input id="name" name="name" type="text" required></p>
+            <p><label for="age">Возраст</label><br><input id="age" name="age" type="number" min="1" max="120" required></p>
+            <p><label for="direction">Направление</label><br>
+                <select id="direction" name="direction" required>
+                    <option value="" selected disabled>Выберите направление</option>
+                    <option value="Python-разработка">Python-разработка</option>
+                    <option value="Веб-разработка">Веб-разработка</option>
+                    <option value="Робототехника">Робототехника</option>
+                </select>
+            </p>
+            <p><label for="goal">Цель участия</label><br><textarea id="goal" name="goal" rows="4" required></textarea></p>
+            <button type="submit">Отправить заявку</button>
+        </form>
+        <p><a href="/applications">Посмотреть все заявки</a></p>
+    </main>
+</body>
+</html>
